@@ -1,0 +1,114 @@
+PAKBEACON MEDIA — COMPLETE SETUP GUIDE (ROMAN URDU)
+
+Yeh system GitHub Actions par chalega. Laptop/PC band ho tab bhi GitHub ke cloud servers RSS feeds check karenge. Har 15 minutes baad naye items dekhne ki koshish hogi. 15 minutes exact guarantee nahi hai; GitHub scheduling kabhi delay ho sakti hai.
+
+A) SAB SE PEHLE FILES THEEK JAGAH UPLOAD KARO
+
+1. PakBeacon_AutoNews_Corrected.zip download karke Windows par Extract All karo.
+2. Extract hone ke baad PakBeacon_AutoNews_Corrected folder kholo.
+3. Is folder ke ANDAR jo files aur folders hain un sab ko select karo. Folder khud select karke upload mat karna.
+4. GitHub par apna repo kholo:
+   https://github.com/pakbeaconmedia-code/pakbeacon-news-engine
+5. Code tab mein Add file > Upload files par click karo.
+6. Selected files/folders ko upload area mein drag karo. `.github` folder ko zaroor include karna.
+7. Neeche Commit changes par click karke main branch par save kar do.
+8. Upload ke baad repo ke root par yeh structure nazar aana chahiye:
+
+   .github/workflows/news.yml
+   feeds.json
+   main.py
+   published.json
+   requirements.txt
+   requirements-token.txt
+   get_refresh_token.py
+   GET_TOKEN_WINDOWS.bat
+   .gitignore
+   README.md
+
+IMPORTANT: `.github` folder repo ke bilkul root mein hona chahiye. `PakBeacon_AutoNews_Starter/.github/...` ya kisi aur nested folder mein nahi. Purana `PakBeacon_AutoNews_Starter` folder baad mein delete kar sakte ho; filhal rehne do to bhi naya root-level workflow chalega.
+
+B) GOOGLE CLOUD PAR PERSONAL OAUTH APP BANAO
+
+1. Browser mein usi Google account se sign in karo jo PakBeacon Media Blogger blog ka owner hai.
+2. Yeh page kholo:
+   https://console.cloud.google.com/auth/overview/personal
+3. Create a new Personal mode project choose karo. Project ka naam PakBeacon News Engine rakh sakte ho.
+4. Application type mein Desktop app select karo.
+5. Continue/Accept terms karo.
+6. Google tumhein Client ID aur Client secret dega. Download JSON par click karke file download kar lo.
+7. Is JSON file ko private rakho. Isay GitHub par upload mat karna aur kisi ko chat mein mat bhejna.
+8. Usi Google Cloud project mein APIs & Services > Library kholo.
+9. Blogger API v3 search karo, open karo aur Enable par click karo.
+
+ZAROORI: Personal mode sirf us Google account ko authorize karta hai jis ne project banaya hai. Is liye blog owner Google account se hi project banao. Personal mode one-time choice hai; External/Testing project ko baad mein Personal mode mein convert nahi kar sakte. Personal mode tumhare is personal one-account automation ke liye best hai.
+
+C) REFRESH TOKEN BANAO
+
+1. Agar computer par Python 3 installed nahi, https://www.python.org/downloads/windows/ se install karo. Installation ke waqt Add Python to PATH tick karo.
+2. Download ki hui Google JSON file ko project folder mein copy karo, jahan GET_TOKEN_WINDOWS.bat hai.
+3. File ka naam bilkul `client_secret.json` rakh do.
+4. `GET_TOKEN_WINDOWS.bat` par double-click karo.
+5. Agar browser khule to wahi Google account select karo jo Blogger blog own karta hai. Blogger access allow karo.
+6. Black window mein ek lamba Refresh Token print hoga. Usay copy kar lo.
+7. Refresh token password ki tarah private hai. Isay chat, public file, README ya GitHub code mein kabhi paste nahi karna.
+
+Agar token helper Python install ka error de, Python dobara install karo aur Add Python to PATH select karna na bhoolo. Phir batch file dobara chalao.
+
+D) BLOGGER BLOG ID NIKALO
+
+1. https://www.blogger.com kholo.
+2. PakBeacon Media select karo.
+3. Posts page kholo.
+4. Browser address mein URL is tarah ho sakta hai:
+   https://www.blogger.com/blog/posts/1234567890123456789
+5. Aakhir mein jo bara number hai, sirf woh Blog ID hai. Number copy kar lo.
+
+E) GITHUB KE 4 SECRETS ADD KARO
+
+1. Repo kholo:
+   https://github.com/pakbeaconmedia-code/pakbeacon-news-engine
+2. Settings > Secrets and variables > Actions kholo.
+3. New repository secret par click karo.
+4. Neeche diye gaye chaar secrets ek ek karke banao. Names bilkul same rakhna:
+
+   BLOGGER_BLOG_ID       = Blogger se mila numeric Blog ID
+   GOOGLE_CLIENT_ID     = Google OAuth JSON ka client_id
+   GOOGLE_CLIENT_SECRET = Google OAuth JSON ka client_secret
+   GOOGLE_REFRESH_TOKEN = Token helper ka diya hua refresh token
+
+Google JSON mein `client_id` aur `client_secret` values dekho. Agar JSON ke andar `installed` section hai, dono values usi ke andar hongi. Values ke around quotes mat lagana. Koi secret mujhe chat mein mat bhejna.
+
+F) ACTIONS KO MANUALLY TEST KARO
+
+1. GitHub repo ka Actions tab kholo.
+2. Agar Enable workflows ka button aaye, click karke enable karo.
+3. Left side mein PakBeacon Auto News Publisher kholo.
+4. Run workflow > Run workflow par click karo.
+5. Run open karo aur logs dekho.
+6. Agar logs mein PUBLISHED: aaye, Blogger website kholo aur post check karo.
+7. Agar No new Pakistan news items aaye, to system chal sakta hai magar feeds mein abhi koi naya item nahi tha. Feed errors hon to log mein nazar aayenge.
+
+Manual run successful hone ke baad schedule har 15 minutes par khud chalega. Laptop band reh sakta hai.
+
+G) SYSTEM KYA KARTA HAI AUR KYA NAHI KARTA
+
+- Urdu aur English dono feeds accept karta hai. Original headline apni language mein rehti hai.
+- Dawn Pakistan, BBC Urdu aur Express Tribune ke Pakistan/politics/cricket/entertainment/movies/business feeds config mein diye gaye hain.
+- New links Blogger par publish hote hain; repeat links ko published.json se roka jata hai.
+- Posts mein headline, publisher aur original article ka link hota hai. Full article ya publisher image copy nahi hoti.
+- Yeh version automatic translation nahi karta.
+- Categories keyword rules se lagti hain; AI fact-checking ya real importance-ranking nahi hoti. Sensitive politics, crime, cases aur allegations ke liye original report check karna zaroori hai.
+- Har publisher ki terms check karo. Sirf credit aur link dena hamesha republishing permission nahi hoti. Jis feed ko reuse karne ki permission na ho, usay feeds.json se hatao ya publisher se permission lo.
+- Ek run mein maximum 10 posts publish hote hain. First run purane unseen items ko dheere dheere batches mein catch up kar sakta hai.
+
+H) COMMON ERRORS
+
+- Actions tab mein workflow nahi: `.github/workflows/news.yml` main branch ke root mein check karo.
+- Missing secrets: chaaron secret names aur values dobara check karo.
+- invalid_grant: refresh token revoke/expire ho sakta hai; helper dobara chala kar GitHub mein GOOGLE_REFRESH_TOKEN replace karo.
+- Blogger 403: Blogger API v3 enabled ho aur token blog owner ke account se Blogger scope ke saath bana ho.
+- Blogger 404: Blog ID ghalat hai; Posts page URL se dobara copy karo.
+- No new posts: feeds mein naye items nahi ya RSS feed error; Actions logs dekho.
+
+FINAL SECURITY REMINDER:
+`client_secret.json`, Client Secret aur Refresh Token private rakho. Inhein GitHub Secrets mein hi rakho — public code mein nahi. System tab tak live nahi hota jab tak GitHub Actions ka manual test successful na ho.

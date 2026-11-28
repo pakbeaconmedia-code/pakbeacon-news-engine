@@ -1,0 +1,51 @@
+[
+  {
+    "name": "BBC Urdu",
+    "url": "https://feeds.bbci.co.uk/urdu/rss.xml",
+    "language": "Urdu",
+    "default_category": "Pakistan",
+    "require_any": ["پاکستان", "پاکستانی", "کراچی", "لاہور", "اسلام آباد", "پشاور", "کوئٹہ", "سندھ", "پنجاب", "بلوچستان", "خیبر پختونخوا", "گلگت", "آزاد کشمیر", "قومی ٹیم", "پی ایس ایل"]
+  },
+  {
+    "name": "Dawn Pakistan",
+    "url": "https://www.dawn.com/feeds/pakistan/",
+    "language": "English",
+    "default_category": "Pakistan"
+  },
+  {
+    "name": "Express Tribune Pakistan",
+    "url": "https://tribune.com.pk/feed/pakistan",
+    "language": "English",
+    "default_category": "Pakistan"
+  },
+  {
+    "name": "Express Tribune Politics",
+    "url": "https://tribune.com.pk/feed/politics",
+    "language": "English",
+    "default_category": "Politics"
+  },
+  {
+    "name": "Express Tribune Cricket",
+    "url": "https://tribune.com.pk/feed/cricket",
+    "language": "English",
+    "default_category": "Sports"
+  },
+  {
+    "name": "Express Tribune Entertainment",
+    "url": "https://tribune.com.pk/feed/entertainment",
+    "language": "English",
+    "default_category": "Entertainment"
+  },
+  {
+    "name": "Express Tribune Movies",
+    "url": "https://tribune.com.pk/feed/movies",
+    "language": "English",
+    "default_category": "Entertainment"
+  },
+  {
+    "name": "Express Tribune Business",
+    "url": "https://tribune.com.pk/feed/business",
+    "language": "English",
+    "default_category": "Business"
+  }
+]

@@ -1,0 +1,22 @@
+PAKBEACON MEDIA — QUICK SETUP CHECKLIST
+
+[ ] Extract this ZIP.
+[ ] Upload the ZIP CONTENTS to the ROOT of the pakbeacon-news-engine repo.
+[ ] Confirm .github/workflows/news.yml appears at repo root.
+[ ] Create a Google Cloud project.
+[ ] Enable Blogger API v3.
+[ ] Configure Google Auth Platform; move External app to In production for ongoing use.
+[ ] Create a Desktop OAuth client and download its JSON.
+[ ] Rename JSON to client_secret.json and put it beside GET_TOKEN_WINDOWS.bat.
+[ ] Install Python 3 if needed; run GET_TOKEN_WINDOWS.bat and copy the refresh token.
+[ ] Get the Blogger Blog ID from the Blogger Posts page URL.
+[ ] Add these GitHub Actions secrets:
+    BLOGGER_BLOG_ID
+    GOOGLE_CLIENT_ID
+    GOOGLE_CLIENT_SECRET
+    GOOGLE_REFRESH_TOKEN
+[ ] Enable GitHub Actions.
+[ ] Actions -> PakBeacon Auto News Publisher -> Run workflow.
+[ ] Check run logs and confirm a post on the Blogger site.
+
+NEVER upload client_secret.json or paste OAuth credentials/tokens in chat/public files.
